@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slow Dancing in the Dark - Joji</title>
+    
+    <style>
+        /* ===== RESET Y CONFIGURACIÓN GENERAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            /* Fondo oscuro con gradiente suave */
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        /* Animación sutil del fondo */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .container {
+            width: 90%;
+            max-width: 700px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* ===== ENCABEZADO ===== */
+        .header {
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .song-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .artist-name {
+            font-size: 1.2rem;
+            color: #b8b8b8;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* ===== ÁREA DE LETRAS ===== */
+        .lyrics-container {
+            margin: 60px 0;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .lyric-line {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #4a4a4a;
+            opacity: 0.4;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95);
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        /* Línea activa - resaltada */
+        .lyric-line.active {
+            color: #ffd700;
+            opacity: 1;
+            transform: scale(1.05);
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            font-weight: 400;
+        }
+
+        /* Línea siguiente - semi-visible */
+        .lyric-line.next {
+            color: #909090;
+            opacity: 0.6;
+            transform: scale(1);
+        }
+
+        /* ===== CONTROLES DE REPRODUCCIÓN ===== */
+        .controls {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Botón play/pause minimalista */
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .play-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Indicador de tiempo */
+        .time-display {
+            color: #b8b8b8;
+            font-size: 0.9rem;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        
+        /* Tablets */
+        @media (max-width: 768px) {
+            .song-title {
+                font-size: 2rem;
+            }
+
+            .lyric-line {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Móviles */
+        @media (max-width: 480px) {
+            .song-title {
+                font-size: 1.6rem;
+                letter-spacing: 1px;
+            }
+
+            .artist-name {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .lyric-line {
+                font-size: 1.2rem;
+                gap: 15px;
+            }
+
+            .lyric-line.active {
+                font-size: 1.3rem;
+            }
+
+            .play-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+            }
+
+            .lyrics-container {
+                min-height: 300px;
+                margin: 40px 0;
+            }
+        }
+
+        /* ===== ANIMACIÓN DE CARGA ===== */
+        .container {
+            opacity: 0;
+            animation: fadeIn 1.5s ease 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+        
+        <!-- ENCABEZADO -->
+        <div class="header">
+            <h1 class="song-title">Slow Dancing in the Dark</h1>
+            <p class="artist-name">Joji</p>
+        </div>
+
+        <!-- ÁREA DE LETRAS -->
+        <div class="lyrics-container" id="lyricsContainer">
+            <!-- Las líneas se generarán dinámicamente con JavaScript -->
+        </div>
+
+        <!-- CONTROLES -->
+        <div class="controls">
+            <button class="play-btn" id="playBtn">
+                <span id="playIcon">▶</span>
+            </button>
+            <div class="time-display">
+                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <!-- AUDIO (oculto) -->
+        <audio id="audio" src="joji.mp3" preload="auto"></audio>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== ELEMENTOS DEL DOM =====
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const currentTimeDisplay = document.getElementById('currentTime');
+        const durationDisplay = document.getElementById('duration');
+
+        // ===== ARRAY DE LETRAS CON TIEMPOS =====
+        // IMPORTANTE: Reemplaza estas letras de ejemplo con las reales
+        // Cada objeto tiene: time (segundos) y text (letra)
+        const lyrics = [
+            { time: 0, text: "I don't want a friend" },
+            { time: 5, text: "I want my life in two" },
+            { time: 10, text: "Waiting to get there" },
+            { time: 15, text: "Waiting for you" },
+            { time: 20, text: "When I'm around slow dancing in the dark" },
+            { time: 27, text: "Don't follow me, you'll end up in my arms" },
+            { time: 34, text: "You have seen my mistakes" },
+            { time: 39, text: "Waiting too long for love" },
+            { time: 44, text: "Give me reasons we should be complete" },
+            { time: 50, text: "You should be with him, I can't compete" },
+            { time: 56, text: "When I'm around slow dancing in the dark" },
+            { time: 63, text: "Don't follow me, you'll end up in my arms" },
+            { time: 70, text: "Dancing in the dark..." },
+        ];
+
+        // ===== VARIABLES DE CONTROL =====
+        let currentLineIndex = -1;
+
+        // ===== FUNCIÓN: GENERAR LETRAS EN EL DOM =====
+        function renderLyrics() {
+            lyrics.forEach((line, index) => {
+                const lyricDiv = document.createElement('div');
+                lyricDiv.className = 'lyric-line';
+                lyricDiv.textContent = line.text;
+                lyricDiv.dataset.index = index;
+                lyricsContainer.appendChild(lyricDiv);
+            });
+        }
+
+        // ===== FUNCIÓN: ACTUALIZAR LÍNEA ACTIVA =====
+        function updateActiveLyric() {
+            const currentTime = audio.currentTime;
+            
+            // Encontrar el índice de la línea actual
+            let newIndex = -1;
+            for (let i = lyrics.length - 1; i >= 0; i--) {
+                if (currentTime >= lyrics[i].time) {
+                    newIndex = i;
+                    break;
+                }
+            }
+
+            // Si cambió la línea activa
+            if (newIndex !== currentLineIndex) {
+                // Remover clases de todas las líneas
+                document.querySelectorAll('.lyric-line').forEach(line => {
+                    line.classList.remove('active', 'next');
+                });
+
+                // Agregar clase 'active' a la línea actual
+                if (newIndex >= 0) {
+                    const activeLine = document.querySelector(`[data-index="${newIndex}"]`);
+                    if (activeLine) {
+                        activeLine.classList.add('active');
+                        
+                        // Scroll suave hacia la línea activa
+                        activeLine.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'center' 
+                        });
+                    }
+                }
+
+                // Agregar clase 'next' a la siguiente línea
+                if (newIndex + 1 < lyrics.length) {
+                    const nextLine = document.querySelector(`[data-index="${newIndex + 1}"]`);
+                    if (nextLine) {
+                        nextLine.classList.add('next');
+                    }
+                }
+
+                currentLineIndex = newIndex;
+            }
+        }
+
+        // ===== FUNCIÓN: FORMATEAR TIEMPO (mm:ss) =====
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // ===== FUNCIÓN: ACTUALIZAR DISPLAY DE TIEMPO =====
+        function updateTimeDisplay() {
+            currentTimeDisplay.textContent = formatTime(audio.currentTime);
+            durationDisplay.textContent = formatTime(audio.duration || 0);
+        }
+
+        // ===== FUNCIÓN: TOGGLE PLAY/PAUSE =====
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playIcon.textContent = '⏸';
+            } else {
+                audio.pause();
+                playIcon.textContent = '▶';
+            }
+        }
+
+        // ===== EVENT LISTENERS =====
+        
+        // Botón play/pause
+        playBtn.addEventListener('click', togglePlay);
+
+        // Actualizar letra mientras se reproduce
+        audio.addEventListener('timeupdate', () => {
+            updateActiveLyric();
+            updateTimeDisplay();
+        });
+
+        // Cuando se carga la metadata (duración)
+        audio.addEventListener('loadedmetadata', () => {
+            updateTimeDisplay();
+        });
+
+        // Cuando termina la canción
+        audio.addEventListener('ended', () => {
+            playIcon.textContent = '▶';
+            currentLineIndex = -1;
+            document.querySelectorAll('.lyric-line').forEach(line => {
+                line.classList.remove('active', 'next');
+            });
+        });
+
+        // Soporte para barra espaciadora
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlay();
+            }
+        });
+
+        // ===== INICIALIZACIÓN =====
+        renderLyrics();
+        
+    </script>
+
+</body>
+</html>

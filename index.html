@@ -74,11 +74,6 @@
         </div>
 
         <div class="repertorio-header">
-          <!-- ESTADÍSTICAS -->
-          <div class="card stats-card" data-aos="fade-up">
-            <p>Total de canciones: <strong id="totalCanciones">0</strong></p>
-          </div>
-
           <!-- BUSCADOR -->
           <div class="search-container" data-aos="fade-up" data-aos-delay="100">
             <div class="search-wrapper">
@@ -113,22 +108,27 @@
             </button>
           </div>
 
-          <!-- RESULTADO DE BÚSQUEDA -->
-          <div id="searchResults" class="search-results" style="display: none;" data-aos="fade-up" data-aos-delay="300">
-            <p><strong>Resultados encontrados:</strong> <span id="resultCount">0</span></p>
+          <!-- ESTADÍSTICAS -->
+          <div class="card stats-card" data-aos="fade-up" data-aos-delay="300">
+            <p>Total de canciones: <strong id="totalCanciones">0</strong></p>
           </div>
         </div>
 
+        <!-- RESULTADO DE BÚSQUEDA -->
+        <div id="searchResults" class="search-results" style="display: none;" data-aos="fade-up" data-aos-delay="400">
+          <p><strong>Resultados encontrados:</strong> <span id="resultCount">0</span></p>
+        </div>
+
         <!-- GRID DE CANCIONES -->
-        <div class="canciones-grid" id="canciones-grid">
+        <div class="canciones-grid" id="canciones-grid" data-aos="fade-up" data-aos-delay="500">
           <!-- Los elementos cancion-item se generarán dinámicamente -->
-          <div class="card placeholder-card" data-aos="fade-up">
+          <div class="card placeholder-card">
             <p>Pronto se agregarán más canciones...</p>
           </div>
         </div>
 
         <!-- SIN RESULTADOS -->
-        <div id="noResults" class="no-results" style="display: none;" data-aos="fade-up" data-aos-delay="400">
+        <div id="noResults" class="no-results" style="display: none;" data-aos="fade-up" data-aos-delay="600">
           <i class="fas fa-search"></i>
           <h3>Sin resultados</h3>
           <p>No encontramos canciones que coincidan con tu búsqueda</p>
@@ -163,7 +163,7 @@
             </div>
           </div>
 
-          <!-- CONTROLES DEBAJO -->
+          <!-- CONTROLES -->
           <div class="player-container">
             <div class="progress-control" data-aos="fade-up" data-aos-delay="200">
               <span id="currentTime">0:00</span>
@@ -181,13 +181,14 @@
               <button class="control-btn" id="muteBtn" aria-label="Silenciar">
                 <i class="fas fa-volume-up"></i>
               </button>
-            </div>
-
-            <div class="volume-control">
-              <label for="volumeControl" class="sr-only">Volumen</label>
-              <i class="fas fa-volume-down"></i>
-              <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" aria-label="Ajustar volumen" />
-              <i class="fas fa-volume-up"></i>
+              <button class="control-btn like-btn" id="likeBtn" aria-label="Dar me gusta">
+                <i class="fas fa-heart"></i>
+              </button>
+              <div class="volume-control">
+                <i class="fas fa-volume-down"></i>
+                <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" aria-label="Ajustar volumen" />
+                <i class="fas fa-volume-up"></i>
+              </div>
             </div>
           </div>
         </div>
@@ -201,6 +202,7 @@
             <p><strong>Álbum:</strong> <span id="song-album">BALLADS 1</span></p>
             <p><strong>Año:</strong> <span id="song-year">2018</span></p>
             <p><strong>Género:</strong> <span id="song-genre">R&B, Lo-fi</span></p>
+            <p><strong>Corazones:</strong> <span id="song-likes">0</span></p>
           </div>
         </div>
       </section>

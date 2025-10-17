@@ -24,6 +24,7 @@ class AudioPlayerManager {
     this.playPauseBtn = $('#playPauseBtn');
     this.restartBtn = $('#restartBtn');
     this.muteBtn = $('#muteBtn');
+    this.likeBtn = $('#likeBtn');
     this.volumeControl = $('#volumeControl');
     this.progressBar = $('#progressBar');
     this.currentTimeDisplay = $('#currentTime');
@@ -40,8 +41,9 @@ class AudioPlayerManager {
     this.resultCount = $('#resultCount');
     this.noResults = $('#noResults');
     this.resetSearchBtn = $('#resetSearch');
+    this.songLikes = $('#song-likes');
     
-    if (!this.audio || !this.cancionesGrid || !this.totalCanciones || !this.songInfoContent || !this.progressBar) {
+    if (!this.audio || !this.cancionesGrid || !this.totalCanciones || !this.songInfoContent || !this.progressBar || !this.songLikes) {
       console.warn('⚠️ Elementos requeridos no encontrados');
       return;
     }
@@ -123,6 +125,12 @@ class AudioPlayerManager {
 `
       }
     ];
+    
+    // Initialize likes for each song
+    this.songs.forEach(song => {
+      song.likes = parseInt(localStorage.getItem(`song-${song.id}-likes`) || '0');
+      song.liked = localStorage.getItem(`song-${song.id}-liked`) === 'true';
+    });
     
     this.currentSong = null;
     this.typingInterval = null;
@@ -262,6 +270,22 @@ class AudioPlayerManager {
     }
   }
 
+  toggleLike() {
+    if (!this.currentSong) return;
+    
+    this.currentSong.liked = !this.currentSong.liked;
+    this.currentSong.likes += this.currentSong.liked ? 1 : -1;
+    
+    // Update localStorage
+    localStorage.setItem(`song-${this.currentSong.id}-liked`, this.currentSong.liked);
+    localStorage.setItem(`song-${this.currentSong.id}-likes`, this.currentSong.likes);
+    
+    // Update UI
+    this.likeBtn.classList.toggle('liked', this.currentSong.liked);
+    this.likeBtn.setAttribute('aria-label', this.currentSong.liked ? 'Quitar me gusta' : 'Dar me gusta');
+    this.songLikes.textContent = this.currentSong.likes;
+  }
+
   loadSong(songId) {
     if (!this.audio.paused) {
       this.audio.pause();
@@ -301,12 +325,17 @@ class AudioPlayerManager {
     $('#song-album').textContent = song.album;
     $('#song-year').textContent = song.year;
     $('#song-genre').textContent = song.genre;
+    this.songLikes.textContent = song.likes;
     
     this.lyricsContainer.innerHTML = '';
     
     this.songInfoContent.style.display = 'none';
     this.toggleInfoBtn.setAttribute('aria-expanded', 'false');
     this.toggleInfoBtn.querySelector('i').className = 'fas fa-chevron-down';
+    
+    // Update like button state
+    this.likeBtn.classList.toggle('liked', song.liked);
+    this.likeBtn.setAttribute('aria-label', song.liked ? 'Quitar me gusta' : 'Dar me gusta');
     
     // Actualizar duración al cargar la canción
     this.audio.addEventListener('loadedmetadata', () => {
@@ -344,6 +373,12 @@ class AudioPlayerManager {
         this.audio.muted = !this.audio.muted;
         this.muteBtn.innerHTML = this.audio.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
         this.muteBtn.setAttribute('aria-label', this.audio.muted ? 'Activar sonido' : 'Silenciar');
+      });
+    }
+
+    if (this.likeBtn) {
+      this.likeBtn.addEventListener('click', () => {
+        this.toggleLike();
       });
     }
 

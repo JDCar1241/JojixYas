@@ -1,410 +1,315 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slow Dancing in the Dark - Joji</title>
-    
-    <style>
-        /* ===== RESET Y CONFIGURACIÓN GENERAL ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-            /* Fondo oscuro con gradiente suave */
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            background-size: 400% 400%;
-            animation: gradientMove 15s ease infinite;
-        }
+  <!-- SEO -->
+  <meta name="description" content="Práctica de HTML, CSS y JavaScript con karaoke animado y letras sincronizadas." />
+  <meta name="keywords" content="música, letras, karaoke, joji, slow dancing in the dark" />
+  <meta name="author" content="JDCard" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:locale" content="es_ES" />
 
-        /* Animación sutil del fondo */
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+  <!-- Open Graph -->
+  <meta property="og:title" content="Karaoke Animado - Joji" />
+  <meta property="og:description" content="Disfruta de la música con letras sincronizadas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og-image.png" />
+  <meta property="og:url" content="https://jdcard1241.github.io/" />
 
-        /* ===== CONTENEDOR PRINCIPAL ===== */
-        .container {
-            width: 90%;
-            max-width: 700px;
-            padding: 40px 20px;
-            text-align: center;
-        }
+  <!-- Tema -->
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="color-scheme" content="dark" />
 
-        /* ===== ENCABEZADO ===== */
-        .header {
-            margin-bottom: 50px;
-            opacity: 0;
-            animation: fadeInDown 1s ease forwards;
-        }
+  <!-- Canonical -->
+  <link rel="canonical" href="https://jdcard1241.github.io/" />
 
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+  <title>Slow Dancing In The Dark - Joji | By JDCard</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
 
-        .song-title {
-            font-size: 2.5rem;
-            font-weight: 300;
-            color: #ffffff;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-        }
+  <!-- Recursos -->
+  <link rel="preload" href="./assets/music/Slow_Dancing_In_The_Dark.mp3" as="audio" />
+  <link rel="preload" href="./assets/music/Slow_Dancing_In_The_Dark.ogg" as="audio" />
+  <link rel="preload" href="./assets/music/Sanctuary.mp3" as="audio" />
+  <link rel="preload" href="./assets/music/Sanctuary.ogg" as="audio" />
 
-        .artist-name {
-            font-size: 1.2rem;
-            color: #b8b8b8;
-            font-weight: 300;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-        }
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-        /* ===== ÁREA DE LETRAS ===== */
-        .lyrics-container {
-            margin: 60px 0;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .lyric-line {
-            font-size: 1.8rem;
-            font-weight: 300;
-            color: #4a4a4a;
-            opacity: 0.4;
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: scale(0.95);
-            letter-spacing: 1px;
-            line-height: 1.6;
-        }
-
-        /* Línea activa - resaltada */
-        .lyric-line.active {
-            color: #ffd700;
-            opacity: 1;
-            transform: scale(1.05);
-            text-shadow: 
-                0 0 10px rgba(255, 215, 0, 0.5),
-                0 0 20px rgba(255, 215, 0, 0.3),
-                0 0 30px rgba(255, 215, 0, 0.2);
-            font-weight: 400;
-        }
-
-        /* Línea siguiente - semi-visible */
-        .lyric-line.next {
-            color: #909090;
-            opacity: 0.6;
-            transform: scale(1);
-        }
-
-        /* ===== CONTROLES DE REPRODUCCIÓN ===== */
-        .controls {
-            margin-top: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-        }
-
-        /* Botón play/pause minimalista */
-        .play-btn {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            border: 2px solid #ffd700;
-            background: rgba(255, 215, 0, 0.1);
-            color: #ffd700;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-        }
-
-        .play-btn:hover {
-            background: rgba(255, 215, 0, 0.2);
-            transform: scale(1.1);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
-        }
-
-        .play-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Indicador de tiempo */
-        .time-display {
-            color: #b8b8b8;
-            font-size: 0.9rem;
-            font-family: 'Courier New', monospace;
-            letter-spacing: 1px;
-        }
-
-        /* ===== RESPONSIVE DESIGN ===== */
-        
-        /* Tablets */
-        @media (max-width: 768px) {
-            .song-title {
-                font-size: 2rem;
-            }
-
-            .lyric-line {
-                font-size: 1.5rem;
-            }
-
-            .container {
-                padding: 30px 15px;
-            }
-        }
-
-        /* Móviles */
-        @media (max-width: 480px) {
-            .song-title {
-                font-size: 1.6rem;
-                letter-spacing: 1px;
-            }
-
-            .artist-name {
-                font-size: 1rem;
-                letter-spacing: 2px;
-            }
-
-            .lyric-line {
-                font-size: 1.2rem;
-                gap: 15px;
-            }
-
-            .lyric-line.active {
-                font-size: 1.3rem;
-            }
-
-            .play-btn {
-                width: 60px;
-                height: 60px;
-                font-size: 1.2rem;
-            }
-
-            .lyrics-container {
-                min-height: 300px;
-                margin: 40px 0;
-            }
-        }
-
-        /* ===== ANIMACIÓN DE CARGA ===== */
-        .container {
-            opacity: 0;
-            animation: fadeIn 1.5s ease 0.3s forwards;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-    </style>
+  <!-- CSS -->
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
+
 <body>
+  <div class="dashboard-container">
     
-    <!-- CONTENEDOR PRINCIPAL -->
-    <div class="container">
-        
-        <!-- ENCABEZADO -->
-        <div class="header">
-            <h1 class="song-title">Slow Dancing in the Dark</h1>
-            <p class="artist-name">Joji</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Barra lateral de navegación">
+      <h3 class="sidebar-title">Menú</h3>
+      <nav class="sidebar-nav">
+        <ul id="nav-bar">
+          <li><a href="#" data-section="repertorio" class="nav-link active"><span class="icon">🎵</span> Repertorio</a></li>
+          <li><a href="#" data-section="cancion" class="nav-link"><span class="icon">▶️</span> Canción</a></li>
+          <li><a href="#" data-section="artista" class="nav-link"><span class="icon">👤</span> Artista</a></li>
+          <li><a href="#" data-section="sugerencias" class="nav-link"><span class="icon">💬</span> Sugerencias</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+      <!-- REPERTORIO CON BUSCADOR -->
+      <section class="dashboard-section active" id="repertorio-section" data-section="repertorio">
+        <div class="section-header">
+          <i class="fas fa-music"></i>
+          <span>Repertorio de Canciones</span>
         </div>
 
-        <!-- ÁREA DE LETRAS -->
-        <div class="lyrics-container" id="lyricsContainer">
-            <!-- Las líneas se generarán dinámicamente con JavaScript -->
-        </div>
+        <div class="repertorio-header">
+          <!-- ESTADÍSTICAS -->
+          <div class="card stats-card" data-aos="fade-up">
+            <p>Total de canciones: <strong id="totalCanciones">0</strong></p>
+          </div>
 
-        <!-- CONTROLES -->
-        <div class="controls">
-            <button class="play-btn" id="playBtn">
-                <span id="playIcon">▶</span>
-            </button>
-            <div class="time-display">
-                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+          <!-- BUSCADOR -->
+          <div class="search-container" data-aos="fade-up" data-aos-delay="100">
+            <div class="search-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Busca por título, artista o género..."
+                aria-label="Buscar canciones"
+              />
+              <button 
+                id="clearSearch" 
+                class="clear-btn" 
+                aria-label="Limpiar búsqueda"
+                style="display: none;">
+                <i class="fas fa-times"></i>
+              </button>
             </div>
+          </div>
+          
+          <!-- FILTROS -->
+          <div class="filter-container" data-aos="fade-up" data-aos-delay="200">
+            <button class="filter-btn active" data-filter="all">
+              <i class="fas fa-list"></i> Todas
+            </button>
+            <button class="filter-btn" data-filter="genre">
+              <i class="fas fa-tag"></i> Por Género
+            </button>
+            <button class="filter-btn" data-filter="artist">
+              <i class="fas fa-user"></i> Por Artista
+            </button>
+          </div>
+
+          <!-- RESULTADO DE BÚSQUEDA -->
+          <div id="searchResults" class="search-results" style="display: none;" data-aos="fade-up" data-aos-delay="300">
+            <p><strong>Resultados encontrados:</strong> <span id="resultCount">0</span></p>
+          </div>
         </div>
 
-        <!-- AUDIO (oculto) -->
-        <audio id="audio" src="joji.mp3" preload="auto"></audio>
+        <!-- GRID DE CANCIONES -->
+        <div class="canciones-grid" id="canciones-grid">
+          <!-- Los elementos cancion-item se generarán dinámicamente -->
+          <div class="card placeholder-card" data-aos="fade-up">
+            <p>Pronto se agregarán más canciones...</p>
+          </div>
+        </div>
 
-    </div>
+        <!-- SIN RESULTADOS -->
+        <div id="noResults" class="no-results" style="display: none;" data-aos="fade-up" data-aos-delay="400">
+          <i class="fas fa-search"></i>
+          <h3>Sin resultados</h3>
+          <p>No encontramos canciones que coincidan con tu búsqueda</p>
+          <button id="resetSearch" class="btn-reset">
+            <i class="fas fa-redo"></i> Limpiar búsqueda
+          </button>
+        </div>
+      </section>
 
-    <!-- ===== JAVASCRIPT ===== -->
-    <script>
-        // ===== ELEMENTOS DEL DOM =====
-        const audio = document.getElementById('audio');
-        const playBtn = document.getElementById('playBtn');
-        const playIcon = document.getElementById('playIcon');
-        const lyricsContainer = document.getElementById('lyricsContainer');
-        const currentTimeDisplay = document.getElementById('currentTime');
-        const durationDisplay = document.getElementById('duration');
+      <!-- CANCIÓN SELECCIONADA -->
+      <section class="dashboard-section" id="cancion-section" data-section="cancion">
+        <div class="section-header">
+          <i class="fas fa-play-circle"></i>
+          <span id="song-title">Slow Dancing In The Dark - Joji</span>
+        </div>
 
-        // ===== ARRAY DE LETRAS CON TIEMPOS =====
-        // IMPORTANTE: Reemplaza estas letras de ejemplo con las reales
-        // Cada objeto tiene: time (segundos) y text (letra)
-        const lyrics = [
-            { time: 0, text: "I don't want a friend" },
-            { time: 5, text: "I want my life in two" },
-            { time: 10, text: "Waiting to get there" },
-            { time: 15, text: "Waiting for you" },
-            { time: 20, text: "When I'm around slow dancing in the dark" },
-            { time: 27, text: "Don't follow me, you'll end up in my arms" },
-            { time: 34, text: "You have seen my mistakes" },
-            { time: 39, text: "Waiting too long for love" },
-            { time: 44, text: "Give me reasons we should be complete" },
-            { time: 50, text: "You should be with him, I can't compete" },
-            { time: 56, text: "When I'm around slow dancing in the dark" },
-            { time: 63, text: "Don't follow me, you'll end up in my arms" },
-            { time: 70, text: "Dancing in the dark..." },
-        ];
+        <audio id="audio">
+          <source src="./assets/music/Slow_Dancing_In_The_Dark.mp3" type="audio/mpeg" />
+          <source src="./assets/music/Slow_Dancing_In_The_Dark.ogg" type="audio/ogg" />
+          Tu navegador no soporta el elemento de audio.
+        </audio>
 
-        // ===== VARIABLES DE CONTROL =====
-        let currentLineIndex = -1;
+        <!-- CONTENEDOR PRINCIPAL: IMAGEN Y LETRAS ARRIBA -->
+        <div class="song-visual-container">
+          <div class="song-visual" data-aos="fade-up" data-aos-delay="100">
+            <img id="song-cover" src="./assets/images/FotoSong.png" alt="Portada de la canción" />
+            <div class="lyrics-card">
+              <h3>Letras</h3>
+              <div id="lyricsContainer" aria-live="polite">
+                <!-- Letras se generarán dinámicamente -->
+              </div>
+            </div>
+          </div>
 
-        // ===== FUNCIÓN: GENERAR LETRAS EN EL DOM =====
-        function renderLyrics() {
-            lyrics.forEach((line, index) => {
-                const lyricDiv = document.createElement('div');
-                lyricDiv.className = 'lyric-line';
-                lyricDiv.textContent = line.text;
-                lyricDiv.dataset.index = index;
-                lyricsContainer.appendChild(lyricDiv);
-            });
-        }
+          <!-- CONTROLES DEBAJO -->
+          <div class="player-container">
+            <div class="progress-control" data-aos="fade-up" data-aos-delay="200">
+              <span id="currentTime">0:00</span>
+              <input type="range" id="progressBar" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción" />
+              <span id="duration">0:00</span>
+            </div>
 
-        // ===== FUNCIÓN: ACTUALIZAR LÍNEA ACTIVA =====
-        function updateActiveLyric() {
-            const currentTime = audio.currentTime;
+            <div class="player-controls" data-aos="fade-up">
+              <button class="control-btn" id="restartBtn" aria-label="Reiniciar">
+                <i class="fas fa-redo"></i>
+              </button>
+              <button class="control-btn play-btn" id="playPauseBtn" aria-label="Reproducir">
+                <i class="fas fa-play"></i>
+              </button>
+              <button class="control-btn" id="muteBtn" aria-label="Silenciar">
+                <i class="fas fa-volume-up"></i>
+              </button>
+            </div>
+
+            <div class="volume-control">
+              <label for="volumeControl" class="sr-only">Volumen</label>
+              <i class="fas fa-volume-down"></i>
+              <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" aria-label="Ajustar volumen" />
+              <i class="fas fa-volume-up"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="song-info card">
+          <button class="toggle-info" id="toggleInfoBtn" aria-expanded="false" aria-controls="songInfoContent">
+            <h3>Información de la canción <i class="fas fa-chevron-down"></i></h3>
+          </button>
+          <div id="songInfoContent" class="info-content">
+            <p><strong>Artista:</strong> <span id="song-artist">Joji</span></p>
+            <p><strong>Álbum:</strong> <span id="song-album">BALLADS 1</span></p>
+            <p><strong>Año:</strong> <span id="song-year">2018</span></p>
+            <p><strong>Género:</strong> <span id="song-genre">R&B, Lo-fi</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARTISTA -->
+      <section class="dashboard-section" id="artista-section" data-section="artista">
+        <div class="section-header">
+          <i class="fas fa-user"></i>
+          <span>Joji - Artista</span>
+        </div>
+        <div class="artist-section">
+          <div>
+            <h3>Sobre Joji</h3>
+            <p>
+              Joji, cuyo nombre real es <strong>George Kusunoki Miller</strong>, es un cantante, compositor y productor musical 
+              <strong>japonés-australiano</strong> nacido el 18 de septiembre de 1992 en Osaka, Japón. 
+              Desde temprana edad mostró interés por el arte, la música y la creación audiovisual, lo que más tarde lo llevaría 
+              a experimentar con distintas formas de expresión creativa.
+            </p>
+            <p>
+              Antes de convertirse en una figura reconocida dentro del panorama musical, Joji alcanzó notoriedad en 
+              <strong>YouTube</strong> bajo el seudónimo <em>Filthy Frank</em>, donde combinaba comedia, performance y sátira social. 
+              Aunque ese proyecto le otorgó fama mundial, el desgaste emocional y la necesidad de un espacio más íntimo 
+              lo impulsaron a cerrar ese capítulo para seguir el camino de la música, su verdadera pasión.
+            </p>
+            <p>
+              En su faceta musical, Joji se caracteriza por un sonido introspectivo y melancólico que fusiona 
+              elementos del <strong>R&B contemporáneo</strong>, el <strong>lo-fi</strong> y el <strong>pop alternativo</strong>. 
+              Sus canciones exploran temas como la soledad, el amor no correspondido, la nostalgia y la vulnerabilidad emocional, 
+              todo envuelto en una producción suave y atmosférica que conecta profundamente con el oyente.
+            </p>
+            <p>
+              A lo largo de su carrera, ha lanzado discos aclamados como <em>BALLADS 1</em> y <em>Nectar</em>, 
+              que lo consolidaron como uno de los artistas más innovadores de su generación. 
+              Entre sus temas más emblemáticos se encuentran <em>"Slow Dancing in the Dark"</em>, 
+              <em>"Sanctuary"</em>, <em>"Run"</em> y <em>"Gimme Love"</em>, obras que destacan por su sensibilidad y autenticidad.
+            </p>
+            <p>
+              Más allá de los números y las listas de popularidad, Joji representa una nueva forma de hacer música: 
+              íntima, honesta y emocionalmente compleja. Su capacidad para combinar vulnerabilidad con una estética visual 
+              cuidadosamente elaborada lo ha convertido en una figura de culto entre los jóvenes artistas y amantes de la música alternativa.
+            </p>
+            <p>
+              Hoy en día, Joji continúa expandiendo su universo artístico, explorando nuevas sonoridades y colaboraciones. 
+              Su obra refleja la madurez de un creador que, lejos de buscar el éxito comercial, se enfoca en transmitir emociones reales, 
+              convirtiendo cada canción en una experiencia personal y cinematográfica.
+            </p>
+          </div>
+          <img src="./assets/images/Artista_joji.png" alt="Foto del artista Joji" />
+        </div>
+      </section>
+
+      <!-- SUGERENCIAS -->
+      <section class="dashboard-section" id="sugerencias-section" data-section="sugerencias">
+        <div class="section-header">
+          <i class="fas fa-paper-plane"></i>
+          <span>Sugerencias</span>
+        </div>
+
+        <div class="card">
+          <p>
+            ¿Tienes alguna sugerencia para mejorar esta experiencia musical? 
+            ¡Nos encantaría escuchar tus ideas!
+          </p>
+          
+          <form id="contact-form" data-aos="fade-left">
+            <div class="form-group">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="from_name" required placeholder="Tu nombre" aria-required="true" />
+            </div>
             
-            // Encontrar el índice de la línea actual
-            let newIndex = -1;
-            for (let i = lyrics.length - 1; i >= 0; i--) {
-                if (currentTime >= lyrics[i].time) {
-                    newIndex = i;
-                    break;
-                }
-            }
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="reply_to" required placeholder="tu@email.com" aria-required="true" />
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="6" required placeholder="Escribe tu sugerencia..." aria-required="true"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i> Enviar Sugerencia
+            </button>
+          </form>
+        </div>
+      </section>
 
-            // Si cambió la línea activa
-            if (newIndex !== currentLineIndex) {
-                // Remover clases de todas las líneas
-                document.querySelectorAll('.lyric-line').forEach(line => {
-                    line.classList.remove('active', 'next');
-                });
-
-                // Agregar clase 'active' a la línea actual
-                if (newIndex >= 0) {
-                    const activeLine = document.querySelector(`[data-index="${newIndex}"]`);
-                    if (activeLine) {
-                        activeLine.classList.add('active');
-                        
-                        // Scroll suave hacia la línea activa
-                        activeLine.scrollIntoView({ 
-                            behavior: 'smooth', 
-                            block: 'center' 
-                        });
-                    }
-                }
-
-                // Agregar clase 'next' a la siguiente línea
-                if (newIndex + 1 < lyrics.length) {
-                    const nextLine = document.querySelector(`[data-index="${newIndex + 1}"]`);
-                    if (nextLine) {
-                        nextLine.classList.add('next');
-                    }
-                }
-
-                currentLineIndex = newIndex;
-            }
-        }
-
-        // ===== FUNCIÓN: FORMATEAR TIEMPO (mm:ss) =====
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return `${mins}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        // ===== FUNCIÓN: ACTUALIZAR DISPLAY DE TIEMPO =====
-        function updateTimeDisplay() {
-            currentTimeDisplay.textContent = formatTime(audio.currentTime);
-            durationDisplay.textContent = formatTime(audio.duration || 0);
-        }
-
-        // ===== FUNCIÓN: TOGGLE PLAY/PAUSE =====
-        function togglePlay() {
-            if (audio.paused) {
-                audio.play();
-                playIcon.textContent = '⏸';
-            } else {
-                audio.pause();
-                playIcon.textContent = '▶';
-            }
-        }
-
-        // ===== EVENT LISTENERS =====
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p class="footer-tagline">Hecho con 💔 inspirado en Joji</p>
         
-        // Botón play/pause
-        playBtn.addEventListener('click', togglePlay);
+        <ul class="social-links">
+          <li><a href="https://x.com/sushitrash" target="_blank" rel="noopener noreferrer">𝕏 Joji</a></li>
+          <li><a href="https://www.instagram.com/sushitrash/" target="_blank" rel="noopener noreferrer">📷 Instagram</a></li>
+          <li><a href="https://open.spotify.com/track/6rY5FAWxCdAGllYEOZMbjW" target="_blank" rel="noopener noreferrer">🎵 Spotify</a></li>
+          <li><a href="mailto:Cardenasjairo006@gmail.com">✉️ Contacto</a></li>
+        </ul>
 
-        // Actualizar letra mientras se reproduce
-        audio.addEventListener('timeupdate', () => {
-            updateActiveLyric();
-            updateTimeDisplay();
-        });
+        <p>
+          &copy; 2025 JojixYas. Todos los derechos reservados.
+        </p>
+      </footer>
+    </main>
 
-        // Cuando se carga la metadata (duración)
-        audio.addEventListener('loadedmetadata', () => {
-            updateTimeDisplay();
-        });
-
-        // Cuando termina la canción
-        audio.addEventListener('ended', () => {
-            playIcon.textContent = '▶';
-            currentLineIndex = -1;
-            document.querySelectorAll('.lyric-line').forEach(line => {
-                line.classList.remove('active', 'next');
-            });
-        });
-
-        // Soporte para barra espaciadora
-        document.addEventListener('keydown', (e) => {
-            if (e.code === 'Space') {
-                e.preventDefault();
-                togglePlay();
-            }
-        });
-
-        // ===== INICIALIZACIÓN =====
-        renderLyrics();
-        
-    </script>
-
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init();</script>
+    <script src="./script.js"></script>
 </body>
 </html>
